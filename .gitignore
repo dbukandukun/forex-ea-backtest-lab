@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.ex4
+*.ex5
+*.log
+*.ini
+.obsidian/
+.DS_Store

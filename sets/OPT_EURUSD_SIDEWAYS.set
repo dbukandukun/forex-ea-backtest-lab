@@ -1,0 +1,16 @@
+TradeEnabled=true||false||0||true||N
+Pairs=EURUSD#
+RiskPct=6.0||4||4||12||Y
+Thr=0.50||0.40||0.20||0.80||Y
+SLM=2.0||1.0||1.0||3.0||Y
+TPM1=1.5||1.0||0.4||2.0||Y
+TPM2=2.5||2.0||0.4||3.0||Y
+RegThr=0.25||0.10||0.10||0.40||Y
+MRThr=0.25||0.10||0.10||0.40||Y
+ADXMin=8||5||2||10||Y
+AllowMR=true||false||0||true||Y
+TP1Frac=0.6||0.5||0.2||1.0||Y
+MaxPos=2||2||1||20||N
+MaxDD=30.0||30.0||2.000000||200.000000||N
+Magic=888888||888888||1||8888880||N
+MaxTradesPerDay=3||1||2||5||Y
