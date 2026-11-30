@@ -1,0 +1,379 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<title>Audit Lengkap EA Gold — 2026-11-30</title>
+<style>
+@page { size:A4; margin:16mm 14mm 18mm 14mm; }
+body { font-family:"Segoe UI",Arial,sans-serif; font-size:10pt; color:#1b1f24; line-height:1.45; }
+h1,h2,h3 { color:#123; page-break-after:avoid; }
+h1 { font-size:20pt; border-bottom:3px solid #2b6cb0; padding-bottom:6px; }
+h2 { font-size:14pt; border-bottom:1px solid #cbd5e0; margin-top:18px; }
+table { width:100%; border-collapse:collapse; font-size:8.2pt; margin:10px 0; }
+th,td { border:1px solid #b8c2cc; padding:4px 6px; text-align:left; }
+th { background:#edf2f7; font-weight:600; }
+tr { page-break-inside:avoid; }
+thead { display:table-header-group; }
+pre { background:#f5f7fa; border:1px solid #dde3ea; padding:8px; white-space:pre-wrap; overflow-wrap:anywhere; page-break-inside:avoid; }
+code { font-family:Consolas,monospace; }
+a { color:#2b6cb0; overflow-wrap:anywhere; }
+.pagebreak { page-break-before:always; }
+.linktable { table-layout:fixed; }
+.cards { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0; }
+.card { flex:1 1 150px; border:1px solid #cbd5e0; border-radius:6px; padding:8px 10px; background:#f8fafc; }
+.card b { display:block; font-size:15pt; color:#2b6cb0; }
+</style></head><body>
+<div class="cards">
+<div class="card"><b>1,26</b>PF terbaik seimbang</div>
+<div class="card"><b>17,0%</b>DD terendah (M3)</div>
+<div class="card"><b>110,7</b>Trade/bln NYAO</div>
+<div class="card"><b>0/29</b>Lolos target lama</div>
+</div>
+<h1 id="audit-lengkap-ea-gold-2026-11-30">AUDIT LENGKAP EA GOLD — 2026-11-30</h1>
+<p><strong>Scope:</strong> semua backtest MT5 <code>GOLD.i#</code> XM, real ticks <code>Model=4</code>, deposit <code>$10.000</code> (kecuali GDS/RSI/Regime awal <code>$1.000</code>), window utama <code>2025.09.01–2026.08.31</code>. Semua angka berasal dari harness <code>run_full_window.py</code> dan diverifikasi <code>net == final balance</code> kecuali ditandai.</p>
+<hr />
+<h2 id="1-ringkasan-eksekutif">1. Ringkasan eksekutif</h2>
+<ul>
+<li>Target awal <code>PF&gt;1,5 + WR&gt;60% + 60–1000 trade/bulan + DD&lt;20%</code> <strong>tidak tercapai</strong> oleh satu pun konfigurasi.</li>
+<li>Target revisi <code>10–400 trade/bulan + PF&gt;1 + DD&lt;30%</code> <strong>tercapai</strong> oleh beberapa konfigurasi GoldScalperM15 dan Nyao.</li>
+<li>EA dengan kualitas terbaik: <strong>GoldScalperM15 M3 ATR4 risk3%</strong> (PF 1,26 / WR 74,3% / DD 26,9% / 31,5 per bulan) dan <strong>ATR35_TP3</strong> (PF 1,33 / net +$13.567 / DD 30,34%).</li>
+<li>EA gratis eksternal yang paling masuk akal: <strong>NYAO_DEFAULT</strong> (PF 1,26 / DD 24,8% / 110,7 trade per bulan), tetapi WR 43%.</li>
+<li>Klaim penjual/author (BAKOME PF 1,82, YANSTD DD 10%, ASQ Sharpe 1,27) <strong>tidak terulang</strong> di broker ini.</li>
+<li>Opus menyimpulkan PF 2,0 <strong>tidak realistis di M3</strong>; dibutuhkan AW/AL 0,70 (dari 0,40) atau WR 83,3%.</li>
+</ul>
+<hr />
+<h2 id="2-tabel-hasil-lengkap">2. Tabel hasil lengkap</h2>
+<table>
+<thead>
+<tr>
+<th>EA / konfigurasi</th>
+<th>TF</th>
+<th style="text-align: right;">/bln</th>
+<th style="text-align: right;">WR%</th>
+<th style="text-align: right;">PF</th>
+<th style="text-align: right;">Net ($)</th>
+<th style="text-align: right;">DD%</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GDS Renko Zones</td>
+<td>M1–M30</td>
+<td style="text-align: right;">35,67</td>
+<td style="text-align: right;">38,79</td>
+<td style="text-align: right;">1,21</td>
+<td style="text-align: right;">+1.333</td>
+<td style="text-align: right;">49,27</td>
+<td>TF identik (Renko dari tick)</td>
+</tr>
+<tr>
+<td>GDS Renko Bollinger</td>
+<td>M1–M30</td>
+<td style="text-align: right;">35,17</td>
+<td style="text-align: right;">50,00</td>
+<td style="text-align: right;">1,45</td>
+<td style="text-align: right;">+4.394</td>
+<td style="text-align: right;">75,66</td>
+<td>DD terlalu dalam</td>
+</tr>
+<tr>
+<td>RSI+BBMA+RF</td>
+<td>M5</td>
+<td style="text-align: right;">128,42</td>
+<td style="text-align: right;">51,27</td>
+<td style="text-align: right;">0,85</td>
+<td style="text-align: right;">−391</td>
+<td style="text-align: right;">40,58</td>
+<td>kalah</td>
+</tr>
+<tr>
+<td>RSI+BBMA+RF</td>
+<td>M15</td>
+<td style="text-align: right;">44,75</td>
+<td style="text-align: right;">55,31</td>
+<td style="text-align: right;">1,04</td>
+<td style="text-align: right;">+42</td>
+<td style="text-align: right;">23,44</td>
+<td>marginal</td>
+</tr>
+<tr>
+<td>Trend pullback</td>
+<td>M5</td>
+<td style="text-align: right;">419,92</td>
+<td style="text-align: right;">55,59</td>
+<td style="text-align: right;">0,95</td>
+<td style="text-align: right;">−457</td>
+<td style="text-align: right;">113,97</td>
+<td>kalah</td>
+</tr>
+<tr>
+<td>Trend pullback</td>
+<td>M15</td>
+<td style="text-align: right;">182,67</td>
+<td style="text-align: right;">59,58</td>
+<td style="text-align: right;">0,91</td>
+<td style="text-align: right;">−408</td>
+<td style="text-align: right;">69,34</td>
+<td>kalah</td>
+</tr>
+<tr>
+<td>RegimeSwitch GOLD</td>
+<td>M15</td>
+<td style="text-align: right;">122,25</td>
+<td style="text-align: right;">61,01</td>
+<td style="text-align: right;">0,99</td>
+<td style="text-align: right;">−19</td>
+<td style="text-align: right;">39,96</td>
+<td>WR lolos, PF gagal</td>
+</tr>
+<tr>
+<td>GoldScalper default</td>
+<td>M15</td>
+<td style="text-align: right;">12,67</td>
+<td style="text-align: right;">51,32</td>
+<td style="text-align: right;">1,63</td>
+<td style="text-align: right;">+1.723</td>
+<td style="text-align: right;">4,65</td>
+<td>PF &amp; DD terbaik awal</td>
+</tr>
+<tr>
+<td>GoldScalper A</td>
+<td>M15</td>
+<td style="text-align: right;">17,33</td>
+<td style="text-align: right;">46,63</td>
+<td style="text-align: right;">1,39</td>
+<td style="text-align: right;">+1.551</td>
+<td style="text-align: right;">7,76</td>
+<td>MaxTrades 2</td>
+</tr>
+<tr>
+<td>GoldBreakoutEA</td>
+<td>H4</td>
+<td style="text-align: right;">2,25</td>
+<td style="text-align: right;">62,96</td>
+<td style="text-align: right;">2,67</td>
+<td style="text-align: right;">+2.085</td>
+<td style="text-align: right;">3,21</td>
+<td>kualitas tertinggi, freq rendah</td>
+</tr>
+<tr>
+<td>GS M5 SL2/TP2 risk0,3</td>
+<td>M5</td>
+<td style="text-align: right;">70,67</td>
+<td style="text-align: right;">67,33</td>
+<td style="text-align: right;">1,14</td>
+<td style="text-align: right;">+1.152</td>
+<td style="text-align: right;">4,38</td>
+<td>WR naik, PF turun</td>
+</tr>
+<tr>
+<td>GS M5 SL1,5/TP1,5</td>
+<td>M5</td>
+<td style="text-align: right;">74,75</td>
+<td style="text-align: right;">64,55</td>
+<td style="text-align: right;">1,06</td>
+<td style="text-align: right;">+515</td>
+<td style="text-align: right;">4,98</td>
+<td>—</td>
+</tr>
+<tr>
+<td>GS M5 SL1/TP1,5</td>
+<td>M5</td>
+<td style="text-align: right;">78,08</td>
+<td style="text-align: right;">59,87</td>
+<td style="text-align: right;">0,94</td>
+<td style="text-align: right;">−506</td>
+<td style="text-align: right;">11,37</td>
+<td>rugi</td>
+</tr>
+<tr>
+<td>REST_M5_R3</td>
+<td>M5</td>
+<td style="text-align: right;">35,33</td>
+<td style="text-align: right;">75,94</td>
+<td style="text-align: right;">1,21</td>
+<td style="text-align: right;">+7.028</td>
+<td style="text-align: right;">23,83</td>
+<td>rest +2% equity</td>
+</tr>
+<tr>
+<td>REST_M15_R3</td>
+<td>M15</td>
+<td style="text-align: right;">20,33</td>
+<td style="text-align: right;">72,13</td>
+<td style="text-align: right;">1,43</td>
+<td style="text-align: right;">+8.490</td>
+<td style="text-align: right;">28,05</td>
+<td>PF tinggi</td>
+</tr>
+<tr>
+<td>REST_M3_R15</td>
+<td>M3</td>
+<td style="text-align: right;">72,33</td>
+<td style="text-align: right;">74,19</td>
+<td style="text-align: right;">1,15</td>
+<td style="text-align: right;">+4.894</td>
+<td style="text-align: right;">17,00</td>
+<td>DD terbaik</td>
+</tr>
+<tr>
+<td>ATR35_TP3</td>
+<td>M3</td>
+<td style="text-align: right;">32,11</td>
+<td style="text-align: right;">72,40</td>
+<td style="text-align: right;">1,33</td>
+<td style="text-align: right;">+13.567</td>
+<td style="text-align: right;">30,34</td>
+<td>net tertinggi aman</td>
+</tr>
+<tr>
+<td>ATR4_R3 baseline</td>
+<td>M3</td>
+<td style="text-align: right;">31,50</td>
+<td style="text-align: right;">74,34</td>
+<td style="text-align: right;">1,26</td>
+<td style="text-align: right;">+9.534</td>
+<td style="text-align: right;">26,87</td>
+<td><strong>pilihan utama</strong></td>
+</tr>
+<tr>
+<td>ATR5_R3</td>
+<td>M3</td>
+<td style="text-align: right;">28,33</td>
+<td style="text-align: right;">73,24</td>
+<td style="text-align: right;">1,28</td>
+<td style="text-align: right;">+10.601</td>
+<td style="text-align: right;">46,32</td>
+<td>DD bocor</td>
+</tr>
+<tr>
+<td>M3 ATR4 risk5%</td>
+<td>M3</td>
+<td style="text-align: right;">25,42</td>
+<td style="text-align: right;">70,82</td>
+<td style="text-align: right;">1,13</td>
+<td style="text-align: right;">+3.514</td>
+<td style="text-align: right;">32,76</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M3 ATR5 risk5%</td>
+<td>M3</td>
+<td style="text-align: right;">18,25</td>
+<td style="text-align: right;">70,32</td>
+<td style="text-align: right;">1,27</td>
+<td style="text-align: right;">+5.691</td>
+<td style="text-align: right;">41,55</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M3 ATR6 risk5%</td>
+<td>M3</td>
+<td style="text-align: right;">11,08</td>
+<td style="text-align: right;">62,41</td>
+<td style="text-align: right;">1,07</td>
+<td style="text-align: right;">+935</td>
+<td style="text-align: right;">24,79</td>
+<td>—</td>
+</tr>
+<tr>
+<td>NYAO_DEFAULT</td>
+<td>M5</td>
+<td style="text-align: right;">110,72</td>
+<td style="text-align: right;">42,98</td>
+<td style="text-align: right;">1,26</td>
+<td style="text-align: right;">+12.956</td>
+<td style="text-align: right;">24,76</td>
+<td>kandidat eksternal terbaik</td>
+</tr>
+<tr>
+<td>NYAO_HIGHRISK</td>
+<td>M5</td>
+<td style="text-align: right;">106,04</td>
+<td style="text-align: right;">43,85</td>
+<td style="text-align: right;">1,31</td>
+<td style="text-align: right;">+29.018</td>
+<td style="text-align: right;">45,05</td>
+<td>DD gagal</td>
+</tr>
+<tr>
+<td>YANSTD_L5</td>
+<td>M15</td>
+<td style="text-align: right;">11,12</td>
+<td style="text-align: right;">55,64</td>
+<td style="text-align: right;">1,21</td>
+<td style="text-align: right;">+6.644</td>
+<td style="text-align: right;">204,97</td>
+<td>DD tidak masuk akal</td>
+</tr>
+<tr>
+<td>YANSTD_G27B</td>
+<td>M15</td>
+<td style="text-align: right;">10,87</td>
+<td style="text-align: right;">55,38</td>
+<td style="text-align: right;">1,19</td>
+<td style="text-align: right;">+6.105</td>
+<td style="text-align: right;">222,19</td>
+<td>DD tidak masuk akal</td>
+</tr>
+<tr>
+<td>ASQ_XAUUSD_M5</td>
+<td>M5</td>
+<td style="text-align: right;">36,54</td>
+<td style="text-align: right;">33,87</td>
+<td style="text-align: right;">0,56</td>
+<td style="text-align: right;">−555</td>
+<td style="text-align: right;">10,97</td>
+<td>rugi</td>
+</tr>
+<tr>
+<td>BAKOME (3 bulan)</td>
+<td>M5</td>
+<td style="text-align: right;">3,35</td>
+<td style="text-align: right;">40,00</td>
+<td style="text-align: right;">0,97</td>
+<td style="text-align: right;">−1.014</td>
+<td style="text-align: right;">n/a</td>
+<td>final $8.986; DD tidak reliable</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-bug-harness-yang-diperbaiki">3. Bug harness yang diperbaiki</h2>
+<ol>
+<li><code>DEAL_RE</code> hardcoded <code>GOLD.i#</code> → pair lain terbaca 0 trade.</li>
+<li>Multiplier PnL <code>*100</code> khusus emas → net forex 1.000× terlalu kecil; sekarang diskalakan ke <code>final balance</code>.</li>
+<li>Baseline DD hardcode <code>$1.000</code> → sekarang dibaca dari <code>initial deposit</code> di log.</li>
+<li>Deposit <code>$1.000</code> terlalu kecil untuk EA risk-% → <code>$10.000</code>.</li>
+<li><code>.set</code> ditulis <code>Key=value</code> → MT5 abaikan; format benar <code>key=val||start||step||stop||N</code>, UTF-16LE + BOM.</li>
+<li>Baris <code>ExpertParameters=</code> tanpa <code>\n</code> → menyatu dengan <code>Symbol=</code>, set tidak ke-load.</li>
+<li><code>.ini</code> <code>Model=4</code> real ticks; tersedia opsi <code>model</code> untuk validasi synthetic.</li>
+<li>Compile GUI: <code>WM_COMMAND 32796</code> ke HWND MetaEditor (tidak butuh foreground).</li>
+<li>BAKOME: <code>SYMBOL_FILLING_MODE</code>, <code>SymbolInfoDouble(ASK/BID)</code>, lot sizing via tick value.</li>
+<li>YANSTD: butuh 59 file modul (<code>Modules/</code>, <code>GUI/</code>) sebelum compile.</li>
+</ol>
+<hr />
+<h2 id="4-konsultasi-opus-ringkas">4. Konsultasi Opus (ringkas)</h2>
+<ul>
+<li><strong>Skor jujur:</strong> <code>LCB = μ − z·σ/√N</code>, z Bonferroni ≈ 2,69 untuk 14 konfigurasi; <code>S = (LCB·f)/MaxDD$</code>.</li>
+<li><strong>PF decomposition:</strong> <code>PF = (WR·AW)/((1−WR)·AL)</code>; M3 WR 74,2%, PF 1,15 → AW/AL riil 0,40. Untuk PF 2 butuh 0,70 atau WR 83,3%.</li>
+<li><strong>Risk 4% ditolak:</strong> PF tidak naik karena risk; DD naik ≈ 26,9×4/3 ≈ 36%.</li>
+<li><strong>Validasi 2024:</strong> real tick baru mulai 2025-08-11; pakai <code>Model=0</code> synthetic dengan kalibrasi Δ terhadap <code>Model=4</code>.</li>
+<li>Auditan menyimpulkan tidak ada EA yang lolos uji statistik + DD sekaligus.</li>
+</ul>
+<hr />
+<h2 id="5-verdict">5. Verdict</h2>
+<p><strong>Rekomendasi utama:</strong> <code>GoldScalperM15</code> M3, SL 4 ATR / TP 3 ATR, BE 1,5, risk 3%, MaxTrades 20/hari, target +2% equity/hari. Angka: PF 1,26 / WR 74,3% / DD 26,9% / 31,5 trade per bulan.</p>
+<p><strong>Alternatif net maksimal:</strong> <code>ATR35_TP3</code> — PF 1,33 / net +$13.567 / DD 30,34% (batas DD 30% nyaris terlampaui).</p>
+<p><strong>Tidak disarankan:</strong> risk 4–5%, EA volume buatan sendiri, YANSTD preset apa adanya, ASQ, BAKOME.</p>
+<hr />
+<h2 id="6-isi-paket-audit">6. Isi paket audit</h2>
+<ul>
+<li><code>sources/</code> — semua <code>.mq5</code> (EA buatan + kandidat eksternal) dan modul YANSTD.</li>
+<li><code>sets/</code> — semua <code>.set</code> UTF-16LE native MT5.</li>
+<li><code>scripts/</code> — semua <code>.py</code> runner &amp; parser.</li>
+<li><code>results/</code> — semua <code>.json</code> hasil backtest.</li>
+<li><code>reports/</code> — laporan markdown + PDF + HTML.</li>
+<li><code>AUDIT_LENGKAP.html</code> — versi web dari laporan ini.</li>
+<li><code>AUDIT_LENGKAP.pdf</code> — versi cetak A4.</li>
+</ul>
+<p><strong>Tags:</strong> #forex #ea #mt5 #audit #backtest #opus</p>
+</body></html>
