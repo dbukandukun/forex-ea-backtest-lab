@@ -85,7 +85,11 @@
 
 ---
 
-## 6. Isi paket audit
+## 6. Uji lintas-pair (6 bulan, model terbaik)
+
+`GoldScalperM15 M3 ATR4 R3` di 8 pair: **0/8 PF>1**, rata-rata PF 0,60, semua net negatif, DD rata-rata 40,2%. Kontrol `GOLD.i#` pada window sama tetap PF 1,19 / WR 75,8% / DD 15,7%. Model ini **khusus GOLD**, tidak generalis. Detail: `HASIL_CROSS_PAIR_6B.md`.
+
+## 7. Isi paket audit
 
 - `sources/` — semua `.mq5` (EA buatan + kandidat eksternal) dan modul YANSTD.
 - `sets/` — semua `.set` UTF-16LE native MT5.
