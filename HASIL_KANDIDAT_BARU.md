@@ -18,6 +18,12 @@ Baseline kita: `GoldScalperM15 M3 ATR4 risk3%` → 31,5/bln, WR 74,3%, PF 1,26, 
 - **ASQ** klaim Monte Carlo Sharpe 1,27 → lokal **PF 0,56**, rugi. Tidak terulang.
 - **BAKOME** klaim PF 1,82 / WR 68,7% / DD 12,4% — **belum terverifikasi** (run terlalu lama).
 
+## BAKOME (tambahan)
+Klaim: PF 1,82 / WR 68,7% / DD 12,4% / 342 trade. Lokal:
+- Run 12 bulan (47,8 menit) — **tidak valid**, log tester ke-rotate sehingga parser kebaca EA lain.
+- Run ulang 3 bulan (2026.06–2026.08, 89 detik): 10 trade (3,35/bln), WR **40,0%**, PF **0,97**, `final balance $8.986` (net −$1.014 dari deposit $10k). DD dari sequence 4,11% tetapi tidak konsisten dengan final balance → **tidak reliable**.
+- Kesimpulan: klaim tidak terulang; PF <1 dan WR 40%. Tidak ada alasan lanjut run 1 jam.
+
 ## Kesimpulan
 - Tidak ada kandidat baru yang mengalahkan baseline pada kombinasi PF + DD + WR.
 - **NYAO_DEFAULT** paling menarik: PF sama (1,26), DD lebih dangkal (24,8%), frekuensi 110/bln — tapi WR 43% (di bawah target 60%).
