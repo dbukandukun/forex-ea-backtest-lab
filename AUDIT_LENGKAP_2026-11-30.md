@@ -89,6 +89,13 @@
 
 `GoldScalperM15 M3 ATR4 R3` di 8 pair: **0/8 PF>1**, rata-rata PF 0,60, semua net negatif, DD rata-rata 40,2%. Kontrol `GOLD.i#` pada window sama tetap PF 1,19 / WR 75,8% / DD 15,7%. Model ini **khusus GOLD**, tidak generalis. Detail: `HASIL_CROSS_PAIR_6B.md`.
 
+### Analisa Opus (ahli matematika + IT 25 thn)
+- Risk% sizing **sudah merupakan normalisasi R**; perbandingan lintas-pair valid, bukan karena lot beda. PF tidak invariant hanya bila lot berkorelasi dengan outcome / compounding.
+- `b = AW/AL = PF·(1−WR)/WR`. WR breakeven GOLD 72,5% vs aktual 75,8% (margin +3,3 pp); EURUSD butuh 62,9% vs aktual 60,7%. Payoff nominal TP3/SL4 = 0,75, tapi biaya menurunkan b efektif ke 0,38–0,62.
+- Control GOLD 6 bulan **tidak signifikan** (t≈1,06); M3 ATR4 12 bulan t≈2,07.
+- Model terbaik bukan M3 ATR4, melainkan **M15 default** (margin biaya 0,307R, t≈3, DD 4,65%), dengan **NYAO** pembanding statistik terkuat (t≈4,1, E=0,148R).
+- Rekomendasi Opus: fixed risk 1% tanpa compounding, ekspor R/trade, LCB95 + SQN, stress test spread 0/riil/+50%, walk-forward 6× (12bln IS / 3bln OOS). Risk 3% dengan t≈1 berisiko ruin. Detail: `OPUS_CROSS_PAIR_LOT_ANALYSIS.md`.
+
 ## 7. Isi paket audit
 
 - `sources/` — semua `.mq5` (EA buatan + kandidat eksternal) dan modul YANSTD.
